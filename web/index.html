@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Baki Reminder Autopilot · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Baki Reminder Autopilot <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your book is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Retail · India and the Philippines</p>
+    <h1>Polite baki and utang reminders, on autopilot</h1>
+    <p class="lede">Keep your credit customers in one book. Every morning the tool lists who is due a reminder today, writes it in their language, and adds a UPI, GCash or QR Ph way to pay. You check it and press send in your own WhatsApp or SMS app.</p>
+    <div class="who">
+      <span class="pill">Kirana, sari-sari, pharmacies, milk and paper rounds</span>
+      <span class="pill reg">TRAI DLT · WhatsApp templates · UPI · QR Ph</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to a day</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+    <div class="field totals" id="totals" aria-live="polite"></div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="today" aria-pressed="true">Today's reminders</button>
+    <button type="button" data-tab="customers" aria-pressed="false">Customers &amp; accounts</button>
+    <button type="button" data-tab="messages" aria-pressed="false">Message wording</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Shop &amp; schedule</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- today -->
+  <section class="card panel" id="panel-today">
+    <h2>Due today</h2>
+    <ul class="warnings" id="warnings"></ul>
+    <div class="counts" id="counts"></div>
+    <div id="due-list"></div>
+    <p class="empty" id="due-empty" hidden>Nobody is due a reminder on this day.</p>
+    <div class="btnrow">
+      <a class="btn ghost" id="export-csv" href="api/outbox.csv">Download today's list (CSV for an SMS or WhatsApp provider)</a>
+    </div>
+    <h3 class="sub">Coming up in the next 7 days</h3>
+    <div class="tablewrap"><table class="breakdown" id="upcoming"><thead><tr><th>Customer</th><th>Next reminder</th><th>Wording</th><th class="num">Balance</th><th>Why then</th></tr></thead><tbody></tbody></table></div>
+    <p class="empty" id="upcoming-empty" hidden>Nothing else is scheduled this week.</p>
+    <h3 class="sub">Talk to them in person</h3>
+    <p class="hint">These customers have had every reminder your schedule allows without paying anything. More messages will not help. A visit or a call might.</p>
+    <div class="tablewrap"><table class="breakdown" id="talk"><thead><tr><th>Customer</th><th>Phone</th><th class="num">Balance</th><th class="num">Days</th><th>Reminders</th></tr></thead><tbody></tbody></table></div>
+    <p class="empty" id="talk-empty" hidden>Nobody. Good.</p>
+    <p class="note">This tool sends nothing by itself. <strong>Open in WhatsApp</strong> or <strong>Open SMS</strong> opens your own app with the message already typed. Read it, press send there, then come back and press <strong>Mark sent</strong> so the next reminder is scheduled. If the send did not go, use <strong>Undo</strong> on the customer's account.</p>
+  </section>
+
+  <!-- customers -->
+  <section class="card panel" id="panel-customers" hidden>
+    <h2>Customers</h2>
+    <div class="tablewrap">
+      <table class="breakdown board" id="customers">
+        <thead><tr><th>Customer</th><th>Phone</th><th>Language</th><th class="num">Balance</th><th class="num">Days</th><th>Reminders</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="customers-empty" hidden>No customers yet. Add the first one below.</p>
+
+    <div id="account" hidden>
+      <h3 class="sub" id="account-title"></h3>
+      <div class="row3">
+        <div class="field"><label for="e-kind">Entry</label>
+          <select id="e-kind"><option value="credit">Credit given (they owe more)</option><option value="payment">Payment received</option></select></div>
+        <div class="field"><label for="e-amount">Amount</label>
+          <div class="inp has-pre"><span class="pre" id="e-sym">₹</span><input type="text" id="e-amount" inputmode="decimal" placeholder="450"></div></div>
+        <div class="field"><label for="e-on">On</label><div class="inp"><input type="date" id="e-on"></div></div>
+      </div>
+      <div class="field"><label for="e-note">Note <span class="hint">optional: what they took, how they paid</span></label>
+        <div class="inp"><input type="text" id="e-note" maxlength="200"></div></div>
+      <div class="btnrow"><button class="btn primary" type="button" id="e-add">Add to account</button></div>
+      <div class="tablewrap"><table class="breakdown" id="entries"><thead><tr><th>Date</th><th>Entry</th><th class="num">Amount</th><th>Note</th><th></th></tr></thead><tbody></tbody></table></div>
+      <h3 class="sub">Reminders sent</h3>
+      <ul class="history" id="nudges"></ul>
+      <div class="btnrow"><button class="btn ghost" type="button" id="undo-nudge">Undo the last reminder</button></div>
+    </div>
+
+    <h3 class="sub" id="form-title">Add a customer</h3>
+    <form id="customer-form" autocomplete="off">
+      <input type="hidden" id="c-id">
+      <div class="row2">
+        <div class="field"><label for="c-name">Name</label><div class="inp"><input type="text" id="c-name" maxlength="80" required></div></div>
+        <div class="field"><label for="c-phone">Mobile number <span class="hint">the one they use for WhatsApp or SMS</span></label><div class="inp"><input type="text" id="c-phone" inputmode="tel" required></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="c-lang">Language for their reminders</label><select id="c-lang"></select></div>
+        <div class="field"><label for="c-channel">Send by</label><select id="c-channel"><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="c-promise">Promised to pay by <span class="hint">no reminder until the day after</span></label><div class="inp"><input type="date" id="c-promise"></div></div>
+        <div class="field"><label for="c-note">Note <span class="hint">optional</span></label><div class="inp"><input type="text" id="c-note" maxlength="300"></div></div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="c-paused"> Pause reminders for now</label>
+        <label><input type="checkbox" id="c-optout"> Asked not to be messaged</label>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="c-save">Save customer</button>
+        <button class="btn ghost" type="button" id="c-new">Clear form</button>
+        <button class="btn ghost danger" type="button" id="c-delete" hidden>Remove customer</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- messages -->
+  <section class="card panel" id="panel-messages" hidden>
+    <h2>Message wording</h2>
+    <p class="hint">Three stages: a gentle note, a reminder, and a firm but polite request. Use <code>{name}</code>, <code>{shop}</code>, <code>{amount}</code>, <code>{days}</code> and <code>{pay}</code>. <code>{amount}</code> is required. Leave a box empty to use the default wording. The defaults were written for this tool, so have a native speaker check them before you rely on them.</p>
+    <div class="field"><label for="m-lang">Language</label><select id="m-lang"></select></div>
+    <div id="stages"></div>
+    <div class="btnrow"><button class="btn primary" type="button" id="m-save">Save wording and template IDs</button></div>
+    <p class="note"><strong>India, SMS.</strong> Business SMS goes only through a registered sender ID (header) and a template registered on your operator's DLT platform, under TRAI's Telecom Commercial Communications Customer Preference Regulations, 2018. Each stage above shows the text to register on DLT, with each variable as <code>{#var#}</code>. The fixed wording must match what you send word for word. SMS reminders carry your UPI ID but no link, because TRAI requires links in commercial SMS to be whitelisted. Check the current rules and variable limits with your operator.<br><strong>WhatsApp Business Platform.</strong> A business-initiated message sent through an API provider must use a template approved by Meta, with variables written <code>{{1}}</code>, <code>{{2}}</code> and so on. A message you send by hand from your own WhatsApp app needs no template.</p>
+  </section>
+
+  <!-- settings -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Shop &amp; schedule</h2>
+    <form id="settings-form" autocomplete="off">
+      <div class="row3">
+        <div class="field"><label for="s-shop">Shop name <span class="hint">as customers know it</span></label><div class="inp"><input type="text" id="s-shop" maxlength="60"></div></div>
+        <div class="field"><label for="s-market">Market</label><select id="s-market"><option value="IN">India (₹, UPI)</option><option value="PH">Philippines (₱, GCash / Maya / QR Ph)</option></select></div>
+        <div class="field"><label for="s-lang">Default language</label><select id="s-lang"></select></div>
+      </div>
+
+      <fieldset class="group" id="pay-in">
+        <legend>Getting paid: UPI</legend>
+        <div class="row2">
+          <div class="field"><label for="s-vpa">UPI ID <span class="hint">name@bank</span></label><div class="inp"><input type="text" id="s-vpa" placeholder="lakshmi.stores@okaxis"></div></div>
+          <div class="field"><label for="s-payee">Payee name <span class="hint">as your bank shows it</span></label><div class="inp"><input type="text" id="s-payee" maxlength="50"></div></div>
+        </div>
+        <div class="toggles"><label><input type="checkbox" id="s-upilink"> Add a tap-to-pay <code>upi://</code> link with the amount to WhatsApp reminders</label></div>
+        <p class="hint">Some phones do not make a <code>upi://</code> link tappable inside WhatsApp. The UPI ID is always in the text, and each reminder has a payment QR you can attach. The customer can scan it or open it from their gallery in any UPI app.</p>
+      </fieldset>
+
+      <fieldset class="group" id="pay-ph">
+        <legend>Getting paid: GCash, Maya, QR Ph</legend>
+        <div class="row2">
+          <div class="field"><label for="s-wallet">GCash / Maya number</label><div class="inp"><input type="text" id="s-wallet" placeholder="0917 123 4567"></div></div>
+          <div class="field"><label for="s-wname">Name on the account</label><div class="inp"><input type="text" id="s-wname" maxlength="40"></div></div>
+        </div>
+        <div class="field"><label for="s-qrph">Your static QR Ph code, as text <span class="hint">scan your printed code with any QR reader app and paste what it reads, starting 000201</span></label>
+          <textarea id="s-qrph" rows="3" spellcheck="false"></textarea></div>
+        <p class="hint" id="qrph-info"></p>
+        <div class="toggles"><label><input type="checkbox" id="s-qrphamt"> Put each customer's balance into their QR Ph code</label></div>
+        <p class="hint">This makes a one-payment QR Ph code with the amount filled in. Whether your bank or wallet accepts it is up to them, so pay yourself ₱1 with it first. With this off, the reminder carries your static code and the customer types the amount.</p>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Reminder schedule</legend>
+        <div class="row3">
+          <div class="field"><label for="s-first">First reminder <span class="hint">days after the oldest unpaid credit</span></label><div class="inp has-suf"><input type="number" id="s-first" min="0" max="365"><span class="suf">days</span></div></div>
+          <div class="field"><label for="s-every">Then every</label><div class="inp has-suf"><input type="number" id="s-every" min="1" max="365"><span class="suf">days</span></div></div>
+          <div class="field"><label for="s-max">Stop after <span class="hint">reminders with no payment</span></label><div class="inp"><input type="number" id="s-max" min="1" max="10"></div></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="s-min">Do not chase balances under</label><div class="inp has-pre"><span class="pre" id="s-min-sym">₹</span><input type="text" id="s-min" inputmode="decimal"></div></div>
+          <div class="field"><label for="s-skip">No reminders on these dates <span class="hint">one YYYY-MM-DD per line: festivals, holidays</span></label><textarea id="s-skip" rows="3" spellcheck="false"></textarea></div>
+        </div>
+        <div class="field"><span class="label">No reminders on</span><div class="toggles" id="s-rest"></div></div>
+        <p class="hint">Any payment, even a small one, starts the count again with the gentle wording and waits a full interval. A missed day goes out the next time you open the tool. It is not skipped.</p>
+      </fieldset>
+
+      <fieldset class="group" id="dlt-in">
+        <legend>SMS sender (India, DLT)</legend>
+        <div class="field"><label for="s-sender">Registered sender ID <span class="hint">six letters, as approved on DLT. Optional, goes into the CSV export</span></label><div class="inp"><input type="text" id="s-sender" maxlength="6"></div></div>
+      </fieldset>
+
+      <div class="btnrow"><button class="btn primary" type="submit">Save settings</button></div>
+    </form>
+    <p class="note" id="data-file-full"></p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Nothing leaves this machine</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

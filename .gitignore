@@ -1,0 +1,16 @@
+# the built binary
+/baki-reminder-autopilot
+/baki-reminder-autopilot.exe
+
+# the credit book: neighbours' names, numbers and debts, never commit it
+*-data.json
+*-data.json.tmp-*
+reminders-*.csv
+pay-*.png
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

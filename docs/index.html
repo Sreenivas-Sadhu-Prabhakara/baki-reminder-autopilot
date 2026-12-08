@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Baki Reminder Autopilot · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for shopkeepers in India and the Philippines. It keeps the credit book, schedules polite reminders in the customer's own language, and adds a UPI, GCash or QR Ph way to pay. The owner presses send.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Baki Reminder Autopilot <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Retail · India and the Philippines</p>
+    <h1>Polite baki and utang reminders, on autopilot</h1>
+    <p class="lede">Asking a neighbour for money is awkward, so the dues pile up. This tool keeps the credit book and works out each morning who is due a reminder. It writes the reminder politely in the customer's language and adds a way to pay in two taps: a UPI link, a GCash or Maya number, or a QR Ph code with the amount filled in. You check it and press send yourself.</p>
+    <div class="who">
+      <span class="pill">Kirana, sari-sari, pharmacies, milk and paper rounds</span>
+      <span class="pill reg">TRAI DLT · WhatsApp templates · UPI deep link · QR Ph / EMVCo</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>It is a credit book with a reminder schedule built in. You enter each credit customer with their mobile number, the language they read and whether they use WhatsApp or SMS. Record credit when they take goods and payments when they pay. The tool does the rest.</p>
+    <p><strong>It works out who is due today.</strong> The first reminder goes a set number of days after the oldest unpaid credit. Later reminders follow at a fixed interval, skipping your rest days and festival dates. After a set number of reminders with no payment, the tool stops and tells you to talk to the customer in person. Any payment, even a small one, starts the count again from the gentle wording. A customer who promises to pay by a date gets nothing until the day after. A customer who asks not to be messaged gets nothing at all.</p>
+    <p><strong>It writes the message.</strong> The wording has three stages: gentle, reminder and firm-but-polite. Defaults ship in English, Hindi, Kannada, Tamil and Filipino, and you can rewrite any of them. The last stage always says "if already paid, ignore this", because reminding someone who has already paid is the quickest way to lose a customer.</p>
+    <p><strong>It adds a way to pay.</strong> In India this is your UPI ID plus a <code>upi://pay</code> link with the exact balance in it. In the Philippines it is your GCash or Maya number. In both countries the tool also draws a payment QR code for that customer's balance: a UPI QR, or your own QR Ph code re-issued with the amount. You attach it, and the customer scans it or opens it from their gallery in their payment app.</p>
+    <p><strong>You press send.</strong> <em>Open in WhatsApp</em> opens your own WhatsApp with the message already typed to that number. <em>Open SMS</em> does the same in your messages app. Then tap <em>Mark sent</em> and the next reminder is scheduled. If you use an SMS gateway or a WhatsApp Business provider, download the day's list as a CSV instead. It has one rendered message per row, with your DLT sender and template IDs.</p>
+
+    <h2>Who it's for</h2>
+    <p>Shopkeepers with 20 to 150 customers on credit, from the kirana with a <em>baki khata</em> to the sari-sari store with a <em>listahan</em> of <em>utang</em>, plus milk, newspaper and gas rounds and small pharmacies. It is for owners who know exactly who owes what but would rather not ask face to face.</p>
+
+    <h2>A worked example</h2>
+    <p>Default schedule: first reminder 7 days after the oldest unpaid credit, then every 5 days, 3 reminders at most, nothing under ₹50, no reminders on Sundays.</p>
+    <ol class="steps">
+      <li>Ramesh takes ₹800 of goods on Monday 2 November and ₹450.50 on 10 November.</li>
+      <li><strong>Monday 9 November:</strong> first reminder, gentle wording, in Kannada because that is what he reads.</li>
+      <li><strong>Saturday 14 November:</strong> he pays ₹500. Payments clear the oldest credit first, so ₹300 of the 2 November credit is still open. He owes ₹750.50 and the debt still dates from 2 November. The payment is good faith, so the count starts again.</li>
+      <li><strong>Thursday 19 November:</strong> gentle wording again, a full five days after his payment.</li>
+      <li><strong>Tuesday 24 November:</strong> the reminder wording. "₹750.50 has been pending for 22 days."</li>
+      <li><strong>Monday 30 November:</strong> the firm wording. It was due on the 29th, but that is a Sunday.</li>
+      <li><strong>From then on</strong> he is listed under <em>Talk to them in person</em>. Three messages have not worked, and a fourth will not either.</li>
+    </ol>
+    <p>The reminder on 24 November, as it goes out by WhatsApp in English:</p>
+    <pre>Hello Ramesh, a reminder from Lakshmi Stores: ₹750.50 has been pending for 22 days.
+You can pay here: UPI lakshmi.stores@okaxis upi://pay?pa=lakshmi.stores%40okaxis&amp;pn=Lakshmi%20Stores&amp;am=750.50&amp;cu=INR&amp;tn=Lakshmi%20Stores%20baki
+Thank you for your support.</pre>
+    <p>Sent as SMS, the same reminder drops the link and writes <code>Rs.750.50</code> instead of <code>₹750.50</code>. With no ₹ sign, the message stays in the GSM 7-bit alphabet and fits one 160-character part. One ₹ would switch the whole message to UCS-2 at 70 characters a part.</p>
+
+    <h2>The rules it implements</h2>
+
+    <h3>India: SMS under TRAI's DLT regime</h3>
+    <p>Commercial SMS in India must go out under a registered sender ID (header) and a content template registered on an operator's Distributed Ledger Technology (DLT) platform. This comes from the <strong>Telecom Commercial Communications Customer Preference Regulations, 2018</strong> (TRAI). For each stage and language, the tool shows the exact text to register, with each variable part written as <code>{#var#}</code>. It also stores the template ID you get back and puts it into the CSV export next to each message. The fixed wording you register must match what is sent. Change a template here and you have to register it again.</p>
+    <p>TRAI has also directed that links in commercial SMS be whitelisted against the template. A <code>upi://</code> link your operator has not approved can get the message blocked, so <strong>SMS reminders carry your UPI ID but no link</strong>. Template categories, variable-length limits and whitelisting procedure vary by operator and change over time, so <em>check the current rules with your operator</em>.</p>
+    <p>None of this applies to a message you type into your own phone and send to one person. The DLT regime covers bulk and commercial senders. If you only ever use <em>Open SMS</em>, you are sending from your own SIM like any other text.</p>
+
+    <h3>WhatsApp Business Platform templates</h3>
+    <p>A business that starts a WhatsApp conversation through the WhatsApp Business Platform (the API, usually through a provider) must use a message template that Meta has approved. Variables are written <code>{{1}}</code>, <code>{{2}}</code> and so on. The tool shows each stage in that form, with a key saying which number is the name, the amount, and so on, ready to submit. A message you send by hand from the WhatsApp or WhatsApp Business app on your phone, which is what <em>Open in WhatsApp</em> does, needs no template. Meta's rules for template categories and pricing change, so check them with your provider.</p>
+
+    <h3>UPI payment links</h3>
+    <p>The India payment link follows NPCI's UPI deep-linking format: <code>upi://pay</code> with <code>pa</code> (your UPI ID), <code>pn</code> (payee name), <code>am</code> (amount to two decimals), <code>cu=INR</code> and <code>tn</code> (a note). On a phone it opens whichever UPI app the customer chooses, with the amount already filled in. The same text in a QR code works from any UPI app's scanner. Merchant-only parameters (<code>mc</code>, <code>tr</code>) are deliberately left out, because some apps refuse them on an ordinary bank account.</p>
+
+    <h3>QR Ph</h3>
+    <p>QR Ph, the Philippines' national QR standard, is built on the <strong>EMVCo Merchant-Presented Mode</strong> QR specification. A payload is a run of ID-length-value fields that ends in a CRC-16 checksum (field 63). You scan your own static QR Ph code with any QR reader once and paste the text into Settings. The tool checks the checksum, the currency (608, peso) and the country (PH). If you turn the option on, it re-issues the code for each customer's balance: the amount goes in field 54, point-of-initiation field 01 becomes 12 (one payment), and the checksum is recomputed. Whether your bank or wallet honours an amount added this way is its decision, so test it with a ₱1 payment to yourself first.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/baki-reminder-autopilot
+cd baki-reminder-autopilot
+
+# build it once, then run the binary anywhere
+go build -o baki-reminder-autopilot .
+./baki-reminder-autopilot
+
+# choose a different port or data file
+./baki-reminder-autopilot -addr 127.0.0.1:8137 -data ~/baki.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. Start under <strong>Shop &amp; schedule</strong>: your shop name, your market, and your UPI ID or GCash/Maya number or QR Ph code. Then add customers and their credit under <strong>Customers &amp; accounts</strong>. Each morning, open <strong>Today's reminders</strong>.</p>
+    <p>To use it from your phone, run it on a computer in the shop and pass <code>-addr 0.0.0.0:8080</code>. Then anyone on the same Wi-Fi can reach it, so only do this on a network you trust.</p>
+
+    <h2>What it stores, and what it never does</h2>
+    <p>One JSON file, at the path given by <code>-data</code>. It holds your customers, their accounts, the reminders sent and your settings. It is written with owner-only permissions and saved atomically, so an interrupted save cannot damage the copy you already had. Back it up by copying that one file.</p>
+    <p><strong>The tool sends nothing.</strong> It makes no outbound network connection of any kind: no account, telemetry or update check, and no connection to WhatsApp, an SMS gateway, a bank or a wallet. Messages leave only when you press send in your own app, or when you upload the CSV to a provider you chose. Payments go straight from the customer's app to your account, and you record them when you see them arrive.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Who is due today</h3><p>First reminder, interval, a cap on the number of reminders, a minimum balance, rest weekdays and festival dates. Missed days are sent late, never skipped.</p></div>
+      <div class="feat"><h3>Oldest debt first</h3><p>Payments clear the oldest credit first, so "pending for 22 days" means the oldest rupee still owed is 22 days old.</p></div>
+      <div class="feat"><h3>Five languages, three stages</h3><p>English, Hindi, Kannada, Tamil and Filipino. Gentle, reminder, firm. Every word can be edited.</p></div>
+      <div class="feat"><h3>Pay in two taps</h3><p>A UPI link or a GCash/Maya number in the text, and a payment QR (UPI, or QR Ph with the amount) to attach.</p></div>
+      <div class="feat"><h3>DLT and WhatsApp forms</h3><p>Each template is shown as <code>{#var#}</code> for DLT registration and <code>{{1}}</code> for WhatsApp, with the template ID carried into the export.</p></div>
+      <div class="feat"><h3>SMS part counter</h3><p>GSM-7 or UCS-2, how many parts, how many characters left. Amounts in SMS are written Rs. and PHP to stay in one part.</p></div>
+      <div class="feat"><h3>Promises, pauses, opt-outs</h3><p>"I'll pay on the 15th" holds the reminders. A pause keeps everything. "Please stop" is honoured until you clear it.</p></div>
+      <div class="feat"><h3>Talk in person</h3><p>After the last reminder in the cycle the tool stops messaging and lists the customer for a visit or a call.</p></div>
+    </div>
+
+    <div class="note">
+      <p><strong>Scope and accuracy.</strong> This tool plans and writes reminders. It does not send them, collect money, check a payment arrived, charge interest or late fees, or report anyone to anybody. The default wording was written for this tool, so have a native speaker check it before you rely on it. The schedule is this tool's own starting point and no rule requires it. DLT, WhatsApp and QR Ph rules belong to the operators, Meta and the banks, and they change. Check the current rules before you register a template or turn on bulk sending.</p>
+      <p>Lending on credit to neighbours is ordinary shopkeeping. Chasing a debt aggressively can turn into harassment. Keep reminders polite, infrequent and private, and stop when asked.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/baki-reminder-autopilot">Source</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
